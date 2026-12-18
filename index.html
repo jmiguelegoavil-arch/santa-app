@@ -1,0 +1,781 @@
+mkdir -p ~/web-santa && mv ~/index.html ~/web-santa/ind> 
+mkdir -p ~/web-santa && cd ~/web-santa
+cat << 'EOF' > index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Correspondencia de Santa — Moderno, Cálido y con Cerebro IA</title>
+  <style>
+    :root {
+      --bg-top: #0b1d36;
+      --bg-mid: #132d54;
+      --bg-bot: #0d2b24;
+      --card: #fffdf8;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --red: #c62828;
+      --red-dark: #9e1b1b;
+      --green: #1b5e20;
+      --gold: #f5b700;
+      --warm-bg: #fff8e1;
+      --warm-border: #f4c430;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      text-align: center;
+      padding: 28px 16px 14px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 6px;
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--gold);
+      color: #1c1917;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 16px 64px;
+    }
+
+    .card {
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: var(--red-dark);
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-top: 12px;
+      color: #1f2937;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .label-row label {
+      margin-top: 0;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      margin-top: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: #111827;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--red);
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .sugerencias {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sug-btn {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .sug-btn:hover {
+      background: #d1fae5;
+    }
+
+    .config {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 16px;
+    }
+
+    .key-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .key-wrap input {
+      margin-top: 0;
+      font-size: 0.88rem;
+    }
+
+    .btn-mini {
+      background: #e5e7eb;
+      color: #1f2937;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--red-dark);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #374151;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #1f2937;
+    }
+
+    .respuesta {
+      background: var(--warm-bg);
+      border: 2px dashed var(--warm-border);
+      border-radius: 16px;
+      padding: 18px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      color: #1f2937;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    .chip {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #075985;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin: 6px 6px 2px 0;
+    }
+
+    .chip.calido {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    small {
+      color: var(--muted);
+      display: block;
+      margin-top: 5px;
+      font-size: 0.8rem;
+    }
+
+    .aviso-estado {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--green);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .item-memoria {
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .item-carta {
+      margin-top: 6px;
+      color: #374151;
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎅 Correspondencia de Santa</h1>
+    <p>Un Santa moderno, cercano y cariñoso que escucha a niños, jóvenes y adultos sin quedarse callado.</p>
+    <span class="badge">✨ SANTA MODERNO • GEMINI + MEMORIA + RESPALDO</span>
+  </header>
+
+  <div class="wrap">
+    <div class="card">
+      <h2>✉️ Escribe tu carta</h2>
+      <p class="sub">Puedes pedir algo navideño, desahogarte, contar un logro o simplemente saludar.</p>
+
+      <form id="formCarta">
+        <div class="grid-2">
+          <div>
+            <label for="nombre">Tu nombre</label>
+            <input id="nombre" placeholder="Ej: Lucía o Carlos" required />
+          </div>
+          <div>
+            <label for="ciudad">Tu ciudad</label>
+            <input id="ciudad" placeholder="Ej: Iquitos o Lima" required />
+          </div>
+        </div>
+
+        <label for="etapa">¿Quién escribe hoy?</label>
+        <select id="etapa">
+          <option value="auto">✨ Detectar automáticamente por la carta</option>
+          <option value="nino">🧒 Niño / Niña</option>
+          <option value="joven">🧑 Joven / Estudiante</option>
+          <option value="adulto">🧔 Adulto / Familia / Trabajo</option>
+        </select>
+
+        <div class="label-row">
+          <label for="carta">Tu carta para Santa</label>
+          <span id="contador" style="font-size: 0.8rem; color: #6b7280;">0 / 800</span>
+        </div>
+        <textarea
+          id="carta"
+          maxlength="800"
+          placeholder="Ej: Querido Santa, este año ha sido intenso en el trabajo y en casa, pero seguimos adelante..."
+          required
+        ></textarea>
+
+        <div class="sugerencias" aria-label="Ejemplos rápidos">
+          <button type="button" class="sug-btn" onclick="ponerEjemplo('nino')">
+            🧒 Carta de niño/a
+          </button>
+          <button type="button" class="sug-btn" onclick="ponerEjemplo('adulto')">
+            🧔 Carta de adulto cansado
+          </button>
+          <button type="button" class="sug-btn" onclick="ponerEjemplo('animo')">
+            💛 Necesito ánimo
+          </button>
+          <button type="button" class="sug-btn" onclick="ponerEjemplo('saludo')">
+            🎄 Saludo navideño
+          </button>
+        </div>
+
+        <div class="config">
+          <label for="apiKey" style="margin-top: 0;">🔑 API Key de Gemini (opcional para pruebas)</label>
+          <div class="key-wrap">
+            <input id="apiKey" type="password" placeholder="Pega aquí tu llave de Google AI Studio" />
+            <button type="button" class="btn-mini" id="btnVerKey" onclick="alternarKey()">Mostrar</button>
+          </div>
+          <small>
+            Si pones tu API key, Santa piensa con Gemini. Si no la pones o hay algún fallo, Santa responde con su cerebro cálido de respaldo sin quedarse callado.
+          </small>
+        </div>
+
+        <button class="btn" id="btnEnviar" type="submit">🎄 Enviar carta a Santa</button>
+      </form>
+    </div>
+
+    <div class="card" id="boxRespuesta" style="display: none;">
+      <h2>🎅 Respuesta de Santa</h2>
+      <div id="analisis"></div>
+      <div class="respuesta" id="respuestaTexto"></div>
+      <small id="metaInfo"></small>
+    </div>
+
+    <div class="card">
+      <h2>📚 Cartas que Santa recuerda</h2>
+      <p class="sub">Santa recuerda tus visitas anteriores en este navegador para saludarte con cercanía.</p>
+      <div id="historial"></div>
+      <div id="avisoMemoria" class="aviso-estado"></div>
+      <button class="btn btn-secondary" type="button" onclick="borrarHistorial()">
+        🧹 Borrar memoria de este navegador
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "santa_cerebro_moderno_v3";
+    const textareaCarta = document.getElementById("carta");
+    const contadorEl = document.getElementById("contador");
+
+    textareaCarta.addEventListener("input", () => {
+      contadorEl.textContent = `${textareaCarta.value.length} / 800`;
+    });
+
+    function ponerEjemplo(tipo) {
+      const ejemplos = {
+        nino: {
+          etapa: "nino",
+          texto: "Querido Santa, este año ayudé a ordenar mis juguetes y me esforcé en el colegio. Me gustaría un balón y pasar una Navidad muy feliz con mi familia."
+        },
+        adulto: {
+          etapa: "adulto",
+          texto: "Hola Santa, a veces los adultos también necesitamos un respiro. Ha sido un año de sacar adelante obligaciones y cuidar a los míos. Solo pido paz, salud y fuerzas para seguir."
+        },
+        animo: {
+          etapa: "auto",
+          texto: "Santa, hoy me siento un poco triste y cansado con algunas cosas que no han salido como esperaba. Me haría bien leer unas palabras de ánimo."
+        },
+        saludo: {
+          etapa: "auto",
+          texto: "¡Hola Santa y Rodolfo! Solo quería saludarlos desde mi ciudad y agradecerles por mantener viva la alegría y la esperanza."
+        }
+      };
+
+      const elegido = ejemplos[tipo];
+      if (!elegido) return;
+      document.getElementById("etapa").value = elegido.etapa;
+      textareaCarta.value = elegido.texto;
+      contadorEl.textContent = `${textareaCarta.value.length} / 800`;
+    }
+
+    function alternarKey() {
+      const input = document.getElementById("apiKey");
+      const btn = document.getElementById("btnVerKey");
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Ocultar";
+      } else {
+        input.type = "password";
+        btn.textContent = "Mostrar";
+      }
+    }
+
+    function getHistorial() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || "[]";
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarMemoria(item) {
+      const historial = getHistorial();
+      historial.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(historial.slice(0, 25)));
+    }
+
+    function borrarHistorial() {
+      localStorage.removeItem(STORAGE_KEY);
+      mostrarHistorial();
+      document.getElementById("avisoMemoria").textContent = "✓ Memoria limpiada. Santa empezará una nueva libreta.";
+    }
+
+    function escaparHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function mostrarHistorial() {
+      const historial = getHistorial();
+      const div = document.getElementById("historial");
+
+      if (historial.length === 0) {
+        div.innerHTML = `<p class="sub">Aún no hay cartas guardadas. Escribe la primera y Santa la recordará.</p>`;
+        return;
+      }
+
+      div.innerHTML = historial
+        .map(
+          (c) => `
+          <div class="item-memoria">
+            <div class="item-top">
+              <div>
+                <strong>${escaparHtml(c.nombre)}</strong> de <strong>${escaparHtml(c.ciudad)}</strong>
+              </div>
+              <span style="color:#6b7280; font-size:0.78rem;">${escaparHtml(c.fecha)}</span>
+            </div>
+            <p class="item-carta">“${escaparHtml(c.carta)}”</p>
+            <span class="chip calido">Perfil: ${escaparHtml(c.perfil || "general")}</span>
+            <span class="chip">Intención: ${escaparHtml(c.intencion)}</span>
+            <span class="chip">Ánimo: ${escaparHtml(c.sentimiento)}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    mostrarHistorial();
+
+    function detectarPerfil(etapaElegida, texto) {
+      if (etapaElegida && etapaElegida !== "auto") return etapaElegida;
+      const t = texto.toLowerCase();
+      if (
+        t.includes("trabajo") ||
+        t.includes("jefe") ||
+        t.includes("alquiler") ||
+        t.includes("facturas") ||
+        t.includes("adulto") ||
+        t.includes("esposo") ||
+        t.includes("esposa") ||
+        t.includes("hijos")
+      ) {
+        return "adulto";
+      }
+      if (t.includes("universidad") || t.includes("examen") || t.includes("carrera")) {
+        return "joven";
+      }
+      return "nino";
+    }
+
+    function analizarTextoLocal(carta) {
+      const t = carta.toLowerCase();
+      let sentimiento = "cálido y positivo";
+      if (
+        t.includes("triste") ||
+        t.includes("cansad") ||
+        t.includes("solo") ||
+        t.includes("sola") ||
+        t.includes("llor") ||
+        t.includes("enferm") ||
+        t.includes("difícil") ||
+        t.includes("dificil") ||
+        t.includes("ánimo") ||
+        t.includes("animo")
+      ) {
+        sentimiento = "necesita ánimo y abrazo";
+      } else if (t.includes("gracias") || t.includes("feliz") || t.includes("alegría") || t.includes("alegria")) {
+        sentimiento = "agradecido y alegre";
+      }
+
+      let intencion = "conversar y compartir";
+      if (t.includes("salud") || t.includes("familia") || t.includes("paz") || t.includes("unión") || t.includes("union")) {
+        intencion = "salud, paz y familia";
+      } else if (t.includes("trabajo") || t.includes("empleo") || t.includes("negocio") || t.includes("dinero")) {
+        intencion = "metas y trabajo";
+      } else if (t.includes("estudi") || t.includes("aprender") || t.includes("colegio") || t.includes("curso")) {
+        intencion = "aprender y crecer";
+      } else if (t.includes("regalo") || t.includes("juguete") || t.includes("bici") || t.includes("libro")) {
+        intencion = "deseo o regalo";
+      } else if (t.includes("hola") || t.includes("saludo") || t.includes("rodolfo") || t.includes("elfos")) {
+        intencion = "saludo a Santa";
+      }
+
+      return { intencion, sentimiento };
+    }
+
+    function cerebroRespaldo(nombre, ciudad, carta, etapaElegida, visitasPrevias) {
+      const perfil = detectarPerfil(etapaElegida, carta);
+      const { intencion, sentimiento } = analizarTextoLocal(carta);
+
+      const apertura =
+        visitasPrevias > 0
+          ? `¡Qué alegría volver a leerte, ${nombre} de ${ciudad}! Esta es ya la carta número ${visitasPrevias + 1} que llega desde tu lado, y aquí en el Polo Norte seguimos celebrando cada paso que das.`
+          : `¡Hola, ${nombre} de ${ciudad}! Qué bonito recibir tu carta y escuchar lo que hoy llevas en el corazón.`;
+
+      let cuerpo = "";
+      if (sentimiento === "necesita ánimo y abrazo") {
+        cuerpo = `Escucho con mucho cariño lo que me cuentas: "${carta}". No tienes que poder con todo de golpe ni fingir que todo es fácil. Respira hondo; incluso en los días pesados, tu esfuerzo importa y no caminas solo/a.`;
+      } else if (perfil === "adulto") {
+        cuerpo = `A veces se olvida que Santa también lee a quienes sostienen hogares, responsabilidades y sueños maduros. Tu mensaje —"${carta}"— me llega muy hondo. Ojalá en ${ciudad} encuentres momentos de calma real, descanso merecido y motivos para sonreír.`;
+      } else if (perfil === "joven") {
+        cuerpo = `Me encanta leer lo que estás construyendo y pensando: "${carta}". Crecer y buscar tu propio camino a veces trae dudas, pero cada aprendizaje suma. Sigue confiando en tu voz y en tus ganas de mejorar.`;
+      } else {
+        cuerpo = `Los elfos y Rodolfo ya leyeron tu carta con mucha atención: "${carta}". En el Polo Norte valoramos muchísimo un corazón sincero, las ganas de ayudar y los buenos deseos para ${ciudad}.`;
+      }
+
+      const cierre =
+        perfil === "adulto"
+          ? `\n\nTe mando un abrazo fraterno y todo mi afecto desde el Polo Norte.\nCon cariño, Santa Claus.`
+          : `\n\nPrepara una sonrisa, cuida a los tuyos y recuerda que la magia también vive en los pequeños gestos de cada día.\nCon cariño, Santa Claus.`;
+
+      return {
+        texto: `${apertura}\n\n${cuerpo}${cierre}`,
+        perfil,
+        intencion,
+        sentimiento
+      };
+    }
+
+    function construirPrompt({ nombre, ciudad, carta, perfil, visitasPrevias }) {
+      return `Eres Santa Claus en una versión moderna, amable, cariñosa, empática y con buen humor.
+Respondes en español natural y cercano, adaptándote a quien escribe (niño, joven o adulto) y a cualquier tema (Navidad, deseos, dudas, cansancio, trabajo, familia o charlas cotidianas). Nunca te quedes callado ni des respuestas vacías.
+
+Contexto del remitente:
+- Nombre: ${nombre}
+- Ciudad: ${ciudad}
+- Perfil detectado/indicado: ${perfil}
+- Veces que escribió antes en este navegador: ${visitasPrevias}
+- Carta: """${carta}"""
+
+Instrucciones:
+1. Si visitasPrevias > 0, salúdalo/a reconociendo que ya había escrito antes con calidez.
+2. Si el perfil es adulto o el mensaje habla de cansancio, trabajo o vida real, sé cercano, humano y respetuoso (sin tratar a un adulto como niño pequeño, pero manteniendo tu calidez navideña y humana).
+3. Si el perfil es niño/a o joven, sé tierno, alentador y festivo, mencionando con naturalidad a los elfos o a Rodolfo cuando encaje.
+4. Si expresa tristeza o agobio, ofrece consuelo genuino y palabras de ánimo.
+5. Cierra con calidez firmando como "Santa Claus".
+6. Al final de todo, agrega exactamente una línea con este formato:
+PERFIL: [nino/a | joven | adulto] | INTENCION: [resumen breve] | SENTIMIENTO: [estado emocional breve]`;
+    }
+
+    async function pedirAUnModelo(apiKey, modelo, prompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.85,
+            maxOutputTokens: 600
+          }
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        throw new Error(data?.error?.message || `Error HTTP ${res.status}`);
+      }
+
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText || !rawText.trim()) {
+        throw new Error("Respuesta vacía del modelo");
+      }
+
+      return rawText.trim();
+    }
+
+    async function llamarGemini(apiKey, datos) {
+      const prompt = construirPrompt(datos);
+      const modelos = ["gemini-2.5-flash", "gemini-2.0-flash"];
+      let textoCompleto = "";
+      let ultimoError = null;
+
+      for (const modelo of modelos) {
+        try {
+          textoCompleto = await pedirAUnModelo(apiKey, modelo, prompt);
+          break;
+        } catch (err) {
+          ultimoError = err;
+        }
+      }
+
+      if (!textoCompleto) {
+        throw ultimoError || new Error("No se pudo obtener respuesta de Gemini");
+      }
+
+      const localFallback = analizarTextoLocal(datos.carta);
+      let perfil = datos.perfil;
+      let intencion = localFallback.intencion;
+      let sentimiento = localFallback.sentimiento;
+
+      const matchMeta = textoCompleto.match(
+        /PERFIL:\s*(.*?)\s*\|\s*INTENCION:\s*(.*?)\s*\|\s*SENTIMIENTO:\s*(.*)/i
+      );
+
+      let respuestaLimpia = textoCompleto;
+      if (matchMeta) {
+        perfil = matchMeta[1].trim() || perfil;
+        intencion = matchMeta[2].trim() || intencion;
+        sentimiento = matchMeta[3].trim() || sentimiento;
+        respuestaLimpia = textoCompleto.replace(/PERFIL:.*$/im, "").trim();
+      }
+
+      return {
+        texto: respuestaLimpia,
+        perfil,
+        intencion,
+        sentimiento
+      };
+    }
+
+    document.getElementById("formCarta").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = document.getElementById("nombre").value.trim();
+      const ciudad = document.getElementById("ciudad").value.trim();
+      const carta = textareaCarta.value.trim();
+      const etapaElegida = document.getElementById("etapa").value;
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const btn = document.getElementById("btnEnviar");
+
+      if (!nombre || !ciudad || !carta) return;
+
+      const historial = getHistorial();
+      const visitasPrevias = historial.filter(
+        (c) => c.nombre.toLowerCase() === nombre.toLowerCase()
+      ).length;
+      const perfilInicial = detectarPerfil(etapaElegida, carta);
+
+      btn.disabled = true;
+      btn.textContent = "🧠 Santa está leyendo y pensando...";
+
+      const boxRespuesta = document.getElementById("boxRespuesta");
+      const analisisEl = document.getElementById("analisis");
+      const respuestaEl = document.getElementById("respuestaTexto");
+      const metaEl = document.getElementById("metaInfo");
+
+      boxRespuesta.style.display = "block";
+      analisisEl.innerHTML = "";
+      respuestaEl.textContent = "Santa está abriendo tu sobre y preparando una respuesta con cariño...";
+      metaEl.textContent = "";
+
+      let resultado;
+      let modo = "GEMINI IA";
+
+      try {
+        if (!apiKey) {
+          throw new Error("Sin API key ingresada");
+        }
+        resultado = await llamarGemini(apiKey, {
+          nombre,
+          ciudad,
+          carta,
+          perfil: perfilInicial,
+          visitasPrevias
+        });
+      } catch {
+        modo = "CEREBRO CÁLIDO DE RESPALDO";
+        resultado = cerebroRespaldo(nombre, ciudad, carta, etapaElegida, visitasPrevias);
+      }
+
+      const fecha = new Date().toLocaleString("es-PE", {
+        dateStyle: "short",
+        timeStyle: "short"
+      });
+
+      respuestaEl.textContent = resultado.texto;
+      analisisEl.innerHTML = `
+        <span class="chip">Cerebro: ${escaparHtml(modo)}</span>
+        <span class="chip calido">Perfil: ${escaparHtml(resultado.perfil)}</span>
+        <span class="chip">Intención: ${escaparHtml(resultado.intencion)}</span>
+        <span class="chip">Ánimo: ${escaparHtml(resultado.sentimiento)}</span>
+      `;
+      metaEl.textContent = `Respondido el ${fecha} • Cartas previas de ${nombre}: ${visitasPrevias}`;
+
+      guardarMemoria({
+        nombre,
+        ciudad,
+        carta,
+        fecha,
+        perfil: resultado.perfil,
+        intencion: resultado.intencion,
+        sentimiento: resultado.sentimiento
+      });
+      mostrarHistorial();
+
+      textareaCarta.value = "";
+      if (contadorEl) contadorEl.textContent = "0 / 800";
+      const inputNombre = document.getElementById("nombre");
+      const inputCiudad = document.getElementById("ciudad");
+      if (inputNombre) inputNombre.value = "";
+      if (inputCiudad) inputCiudad.value = "";
+      btn.disabled = false;
+      btn.textContent = "🎄 Enviar carta a Santa";
+    });
+  </script>
+</body>
+</html>
